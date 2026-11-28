@@ -1,0 +1,85 @@
+name: Build PantauAnak Guard Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Compile Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Prepare local.properties & Google Services
+        shell: bash
+        run: |
+          if [ -n "${{ secrets.MAPS_API_KEY }}" ]; then
+            echo "MAPS_API_KEY=${{ secrets.MAPS_API_KEY }}" > local.properties
+          elif [ ! -f local.properties ]; then
+            echo "MAPS_API_KEY=DUMMY_MAPS_KEY_REPLACE_IN_CONSOLE" > local.properties
+          fi
+
+          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}" ]; then
+            echo "${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}" | base64 -d > app/google-services.json
+          elif [ ! -f app/google-services.json ]; then
+            cat << 'EOF' > app/google-services.json
+          {
+            "project_info": {
+              "project_number": "100000000000",
+              "project_id": "pantauanak-guard-demo",
+              "storage_bucket": "pantauanak-guard-demo.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:100000000000:android:0000000000000000000001",
+                  "android_client_info": {
+                    "package_name": "id.pantauanak.guard"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  { "current_key": "AIzaSyDemoPlaceholderKeyReplaceWithFirebase" }
+                ],
+                "services": {
+                  "appinvite_service": { "other_platform_oauth_client": [] }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Rename Output APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk \
+             app/build/outputs/apk/debug/PantauAnakGuard-v1.0.0.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PantauAnakGuard-v1.0.0-APK
+          path: app/build/outputs/apk/debug/PantauAnakGuard-v1.0.0.apk
+          retention-days: 30
