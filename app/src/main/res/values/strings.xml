@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">PantauAnak Guard</string>
+    <string name="channel_monitor_name">Layanan PantauAnak Aktif</string>
+    <string name="channel_monitor_desc">Menjaga sinkronisasi aktivitas aplikasi, lokasi, dan keamanan perangkat anak secara real-time.</string>
+    <string name="channel_warning_name">Peringatan Mendesak Orang Tua</string>
+    <string name="channel_warning_desc">Notifikasi prioritas tinggi saat orang tua mengirimkan pesan peringatan langsung ke layar anak.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Perisai Perlindungan Keluarga -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 L76,32.5 V52.5 C76,66.2 66.6,78.4 54,83 C41.4,78.4 32,66.2 32,52.5 V32.5 L54,24 Z" />
+    <!-- Siluet Inti Perisai -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M54,30.5 L70,36.8 V52.2 C70,62.6 63.1,72.1 54,76 C44.9,72.1 38,62.6 38,52.2 V36.8 L54,30.5 Z" />
+    <!-- Simbol Hati & Penjagaan -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,64.5 C54,64.5 43.5,57.4 43.5,49.8 C43.5,46.1 46.3,43.5 49.6,43.5 C51.6,43.5 53.2,44.5 54,46.1 C54.8,44.5 56.4,43.5 58.4,43.5 C61.7,43.5 64.5,46.1 64.5,49.8 C64.5,57.4 54,64.5 54,64.5 Z" />
+</vector>

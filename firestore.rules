@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Dokumen profil anak dimiliki oleh parentUid
+    // Perangkat anak menggunakan Anonymous Auth setelah verifikasi pairing code
+    match /children/{childId} {
+      allow read, write: if isSignedIn() && (
+        resource == null ||
+        resource.data.parentUid == request.auth.uid ||
+        resource.data.childDeviceUid == request.auth.uid
+      );
+
+      match /daily_usage/{dateId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // Koleksi kode pairing 6 digit berbatas waktu (15 menit)
+    match /pairing_codes/{code} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.parentUid == request.auth.uid;
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && resource.data.parentUid == request.auth.uid;
+    }
+
+    // Koleksi peringatan jarak jauh (Parent membuat SENT, Child mengubah ke ACKNOWLEDGED)
+    match /warnings/{warningId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.status == 'SENT';
+      allow update: if isSignedIn()
+        && request.resource.data.status == 'ACKNOWLEDGED';
+    }
+  }
+}

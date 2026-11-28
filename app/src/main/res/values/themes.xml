@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.PantauAnakGuard" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.PantauAnakGuard.WarningOverlay" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:statusBarColor">#B91C1C</item>
+        <item name="android:navigationBarColor">#7F1D1D</item>
+    </style>
+</resources>
